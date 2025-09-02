@@ -1,4 +1,6 @@
+using Microsoft.Maui.Graphics;
 using Microsoft.Maui.Handlers;
+using Microsoft.Maui.Hosting;
 using Microsoft.Maui.LifecycleEvents;
 using System.Diagnostics;
 
