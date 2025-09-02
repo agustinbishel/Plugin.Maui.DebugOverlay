@@ -28,8 +28,8 @@
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 		<EmbedUntrackedSources>true</EmbedUntrackedSources>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
-		<Title>.NET MAUI Debug Overlay Plugin</Title>
-		<Description>Plugin.Maui.DebugOverlay displays debug information about your application start with a DEBUG ribbon.</Description>
+		<Title>.NET MAUI Developer Overlay Plugin</Title>
+		<Description>Plugin.Maui.DebugOverlay displays developer information about your application start with a DEBUG ribbon.</Description>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
 		<DebugType>portable</DebugType>

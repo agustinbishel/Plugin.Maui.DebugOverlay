@@ -15,12 +15,12 @@ public class TreeNode
 }
 
 /// <summary>
-/// Represents a debug panel that displays over the app with MAUI version info and debugging tools.
+/// Represents a developer panel that displays over the app with MAUI version info and developer tools.
 /// Uses graphics rendering for cross-platform compatibility with the overlay system.
 /// </summary>
-public class DebugOverlayPanel : IWindowOverlayElement
+public class DeveloperOverlayPanel : IWindowOverlayElement
 {
-    private readonly DebugOverlay _overlay;
+    private readonly DeveloperOverlay _overlay;
     private readonly VisualTreeDumpService _dumpService;
     private readonly Color _panelBackgroundColor;
     private readonly Color _buttonBackgroundColor;
@@ -71,7 +71,7 @@ public class DebugOverlayPanel : IWindowOverlayElement
         set => _isVisible = value;
     }
 
-    public DebugOverlayPanel(DebugOverlay overlay, Color panelBackgroundColor = null, bool diagnosticsEnabled = true)
+    public DeveloperOverlayPanel(DeveloperOverlay overlay, Color panelBackgroundColor = null, bool diagnosticsEnabled = true)
     {
 
         _overlay = overlay;
@@ -178,7 +178,7 @@ public class DebugOverlayPanel : IWindowOverlayElement
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"Error drawing debug overlay panel: {ex.Message}");
+            Debug.WriteLine($"Error drawing developer overlay panel: {ex.Message}");
         }
     }
 

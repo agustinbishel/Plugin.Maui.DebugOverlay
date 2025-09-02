@@ -3,7 +3,7 @@ using System.Reflection;
 
 namespace Plugin.Maui.DebugOverlay;
 
-public class DebugRibbonElement : IWindowOverlayElement
+public class DeveloperRibbonElement : IWindowOverlayElement
 {
     private readonly WindowOverlay _overlay;
     private readonly Color _ribbonColor;
@@ -13,7 +13,7 @@ public class DebugRibbonElement : IWindowOverlayElement
 
     public string LabelText => _labelText;
 
-    public DebugRibbonElement(WindowOverlay overlay, string labelText = "DEBUG", Color ribbonColor = null)
+    public DeveloperRibbonElement(WindowOverlay overlay, string labelText = "DEBUG", Color ribbonColor = null)
     {
         _overlay = overlay;
         _ribbonColor = ribbonColor ?? Colors.MediumPurple;
@@ -101,7 +101,7 @@ public class DebugRibbonElement : IWindowOverlayElement
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"Error drawing debug ribbon: {ex.Message}");
+            Debug.WriteLine($"Error drawing developer ribbon: {ex.Message}");
         }
     }
 }

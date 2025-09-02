@@ -10,7 +10,7 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
-                        .UseDebugRibbon(Color.FromArgb("#FF3300"), showInRelease: true)
+                        .UseDeveloperRibbon(Color.FromArgb("#FF3300"), enableInRelease: true)
 			.ConfigureFonts(fonts =>
 			{
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

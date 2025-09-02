@@ -4,35 +4,35 @@ using Microsoft.Maui.Graphics;
 
 namespace Plugin.Maui.DebugOverlay;
 
-public class DebugOverlay : WindowOverlay
+public class DeveloperOverlay : WindowOverlay
 {
-    private DebugRibbonElement _debugRibbonElement;
-    private DebugOverlayPanel _debugPanel;
+    private DeveloperRibbonElement _ribbonElement;
+    private DeveloperOverlayPanel _overlayPanel;
 
     private Color _ribbonColor;
     private bool _isPanelVisible;
     private DateTime _lastTapTime = DateTime.MinValue;
     private const int TapDebounceMs = 300; // 300ms debounce
 
-    public DebugOverlay(IWindow window, Color ribbonColor = null, bool diagnosticsEnabled = true, string ribbonLabel = "DEBUG") : base(window)
+    public DeveloperOverlay(IWindow window, Color ribbonColor = null, bool diagnosticsEnabled = true, string ribbonLabel = "DEBUG") : base(window)
     {
         _ribbonColor = ribbonColor ?? Colors.MediumPurple;
 
         // Create ribbon element with customizable label
-        _debugRibbonElement = new DebugRibbonElement(this, labelText: ribbonLabel, ribbonColor: _ribbonColor);
-        this.AddWindowElement(_debugRibbonElement);
+        _ribbonElement = new DeveloperRibbonElement(this, labelText: ribbonLabel, ribbonColor: _ribbonColor);
+        this.AddWindowElement(_ribbonElement);
 
         // Create panel element (initially hidden)
-        _debugPanel = new DebugOverlayPanel(this, panelBackgroundColor: Color.FromArgb("#E0000000"), diagnosticsEnabled: diagnosticsEnabled);
-        this.AddWindowElement(_debugPanel);
+        _overlayPanel = new DeveloperOverlayPanel(this, panelBackgroundColor: Color.FromArgb("#E0000000"), diagnosticsEnabled: diagnosticsEnabled);
+        this.AddWindowElement(_overlayPanel);
 
         _isPanelVisible = false;
 
-        Debug.WriteLine("DebugOverlay created with ribbon and panel elements");
-        this.Tapped += DebugOverlay_Tapped;
+        Debug.WriteLine("DeveloperOverlay created with ribbon and panel elements");
+        this.Tapped += DeveloperOverlay_Tapped;
     }
 
-    private void DebugOverlay_Tapped(object? sender, WindowOverlayTappedEventArgs e)
+    private void DeveloperOverlay_Tapped(object? sender, WindowOverlayTappedEventArgs e)
     {
         var currentTime = DateTime.Now;
         var timeSinceLastTap = (currentTime - _lastTapTime).TotalMilliseconds;
@@ -54,12 +54,12 @@ public class DebugOverlay : WindowOverlay
             if (_isPanelVisible)
             {
                 Debug.WriteLine("Panel is visible - consuming tap to prevent pass-through");
-                _debugPanel.HandleTap(e.Point);
+                _overlayPanel.HandleTap(e.Point);
                 return; // Always return early when panel is visible
             }
 
             // Panel is not visible - check if ribbon was tapped
-            if (_debugRibbonElement.Contains(e.Point))
+            if (_ribbonElement.Contains(e.Point))
             {
                 Debug.WriteLine($"=== RIBBON TAPPED: _isPanelVisible = {_isPanelVisible}, showing panel ===");
                 TogglePanel();
@@ -80,8 +80,8 @@ public class DebugOverlay : WindowOverlay
         if (!_isPanelVisible)
         {
             _isPanelVisible = true;
-            _debugPanel.Show();
-            Debug.WriteLine("Debug panel shown");
+            _overlayPanel.Show();
+            Debug.WriteLine("developer panel shown");
         }
     }
 
@@ -90,8 +90,8 @@ public class DebugOverlay : WindowOverlay
         if (_isPanelVisible)
         {
             _isPanelVisible = false;
-            _debugPanel.Hide();
-            Debug.WriteLine("=== DEBUG OVERLAY: Panel hidden, _isPanelVisible = false ===");
+            _overlayPanel.Hide();
+            Debug.WriteLine("=== DEVELOPER OVERLAY: Panel hidden, _isPanelVisible = false ===");
         }
     }
 

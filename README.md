@@ -1,7 +1,7 @@
 ![](nuget.png)
 # Plugin.Maui.DebugOverlay
 
-`Plugin.Maui.DebugOverlay` provides a simple ribbon to indicate the app is running in Debug mode.
+`Plugin.Maui.DebugOverlay` provides a small developer ribbon overlay for indicating development or preview builds.
 
 ![screenshot of a mac app with the ribbon](images/mac_screenshot.png)
 
@@ -27,7 +27,7 @@ Install with the dotnet CLI: `dotnet add package Plugin.Maui.DebugOverlay`, or t
 Enable the plugin in your `MauiProgram.cs` and provide your preferred color.
 
 ```csharp
-.UseDebugRibbon(Colors.Orange)
+.UseDeveloperRibbon(Colors.Orange)
 ```
 
 For exmaple:
@@ -38,7 +38,7 @@ public static MauiApp CreateMauiApp()
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
-			.UseDebugRibbon(Colors.Orange)
+			.UseDeveloperRibbon(Colors.Orange)
 			.ConfigureFonts(fonts =>
 			{
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -51,10 +51,10 @@ public static MauiApp CreateMauiApp()
 	}
 ``` 
 
-By default the overlay only displays in Debug builds. To show it in Release with a small "BETA" label use:
+By default the ribbon shows only in Debug builds. To show it in Release with a small "BETA" label use:
 
 ```csharp
-.UseDebugRibbon(Colors.Orange, showInRelease: true)
+.UseDeveloperRibbon(Colors.Orange, enableInRelease: true)
 ```
-Diagnostics are disabled in Release builds by default; set `enableDiagnosticsInRelease: true` to enable them.
+Diagnostics are disabled in Release builds by default; set `enableDiagnostics: true` to enable them.
 

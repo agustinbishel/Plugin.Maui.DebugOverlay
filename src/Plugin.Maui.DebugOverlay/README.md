@@ -1,11 +1,11 @@
 # Plugin.Maui.DebugOverlay
 
-A powerful debug overlay plugin for .NET MAUI applications that provides visual tree inspection and debugging tools directly in your app. Features a sleek ribbon interface and comprehensive visual tree dumping capabilities.
+A powerful developer overlay plugin for .NET MAUI applications that provides visual tree inspection and debugging tools directly in your app. Features a sleek ribbon interface and comprehensive visual tree dumping capabilities.
 
 ## Features
 
-- **Debug Ribbon**: Elegant corner ribbon that displays "DEBUG" by default, shows MAUI version when panel is open
-- **Interactive Debug Panel**: Tap the ribbon to show/hide a debug panel with:
+- **Developer Ribbon**: Elegant corner ribbon that displays "DEBUG" by default, shows MAUI version when panel is open
+- **Interactive Developer Panel**: Tap the ribbon to show/hide a developer panel with:
   - Current MAUI version display
   - Visual tree dump functionality
   - Shell hierarchy dump functionality
@@ -31,7 +31,7 @@ A powerful debug overlay plugin for .NET MAUI applications that provides visual 
 
 ## Setup
 
-Add the debug overlay to your MAUI app in `MauiProgram.cs`. It appears only in Debug builds unless `showInRelease` is specified:
+Add the developer overlay to your MAUI app in `MauiProgram.cs`. It appears only in Debug builds unless `enableInRelease` is specified:
 
 ```csharp
 public static class MauiProgram
@@ -47,7 +47,7 @@ public static class MauiProgram
             });
 
         // Add debug ribbon overlay
-        builder.UseDebugRibbon(ribbonColor: Colors.MediumPurple); // Optional color parameter
+        builder.UseDeveloperRibbon(ribbonColor: Colors.MediumPurple); // Optional color parameter
 
         return builder.Build();
     }
@@ -58,16 +58,16 @@ public static class MauiProgram
 
 ### Basic Usage
 
-Once installed, the debug overlay automatically appears in your app:
+Once installed, the developer overlay automatically appears in your app:
 
-1. **Debug Ribbon**: A small "DEBUG" ribbon appears in the bottom-right corner
-2. **Open Panel**: Tap the ribbon to open the debug panel
+1. **Developer Ribbon**: A small "DEBUG" ribbon appears in the bottom-right corner
+2. **Open Panel**: Tap the ribbon to open the developer panel
 3. **MAUI Version**: When the panel is open, the ribbon shows your current MAUI version
 4. **Close Panel**: Tap the ribbon again, tap the X button, or tap outside the panel to close
 
 ### Debug Panel Features
 
-The debug panel provides several tools:
+The developer panel provides several tools:
 
 #### Visual Tree Dump
 - **Button**: "🔍 Dump Visual Tree" 
@@ -98,7 +98,7 @@ The visual tree dump provides detailed information about your UI hierarchy:
 
 ```
 ================================================================================
-VISUAL TREE DUMP (from Debug Overlay)
+VISUAL TREE DUMP (from Developer Overlay)
 ================================================================================
 === Visual Tree Dump ===
 Timestamp: 2025-01-15 14:30:15
@@ -138,9 +138,9 @@ Navigation Context: Shell > Item: ShellItem > Title: 'Dashboard'
 
 ### Components
 
-- **`DebugOverlay`**: Main overlay manager, handles ribbon and panel coordination
-- **`DebugRibbonElement`**: Graphics-based ribbon element with tap detection
-- **`DebugOverlayPanel`**: Graphics-based debug panel with interactive buttons
+- **`DeveloperOverlay`**: Main overlay manager, handles ribbon and panel coordination
+- **`DeveloperRibbonElement`**: Graphics-based ribbon element with tap detection
+- **`DeveloperOverlayPanel`**: Graphics-based developer panel with interactive buttons
 - **`VisualTreeDumpService`**: Core service for analyzing and dumping visual tree hierarchy
 - **`MauiProgramExtensions`**: Extension methods for easy integration
 
@@ -166,11 +166,11 @@ The plugin automatically detects different MAUI navigation patterns:
 ### Ribbon Color Customization & Release Usage
 
 ```csharp
-builder.UseDebugRibbon(ribbonColor: Colors.Red);           // Red ribbon
-builder.UseDebugRibbon(ribbonColor: Colors.DeepSkyBlue);   // Blue ribbon
-builder.UseDebugRibbon(ribbonColor: Color.FromArgb("#FF6B35")); // Custom color
-builder.UseDebugRibbon(showInRelease: true);                // Show ribbon in Release with "BETA" label
-builder.UseDebugRibbon(showInRelease: true, enableDiagnosticsInRelease: true); // Release with diagnostics enabled
+builder.UseDeveloperRibbon(ribbonColor: Colors.Red);           // Red ribbon
+builder.UseDeveloperRibbon(ribbonColor: Colors.DeepSkyBlue);   // Blue ribbon
+builder.UseDeveloperRibbon(ribbonColor: Color.FromArgb("#FF6B35")); // Custom color
+builder.UseDeveloperRibbon(enableInRelease: true);                // Show ribbon in Release with "BETA" label
+builder.UseDeveloperRibbon(enableInRelease: true, enableDiagnostics: true); // Release with diagnostics enabled
 ```
 
 ### Dump Options (Programmatic Access)
@@ -222,7 +222,7 @@ The plugin includes comprehensive debug information and error handling. Test by:
 ### Ribbon Not Appearing
 
 - Ensure you're running in DEBUG mode
-- Verify `UseDebugRibbon()` is called in `MauiProgram.cs` 
+- Verify `UseDeveloperRibbon()` is called in `MauiProgram.cs` 
 - Check that it's wrapped in `#if DEBUG` preprocessor directive
 
 ### Panel Not Opening

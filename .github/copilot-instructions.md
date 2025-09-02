@@ -1,6 +1,6 @@
 # Plugin.Maui.DebugOverlay
 
-Plugin.Maui.DebugOverlay is a .NET MAUI plugin that provides debug overlay functionality including a visual debug ribbon and comprehensive visual tree dumping capabilities for MAUI applications.
+Plugin.Maui.DebugOverlay is a .NET MAUI plugin that provides debug overlay functionality including a visual developer ribbon and comprehensive visual tree dumping capabilities for MAUI applications.
 
 Always reference these instructions first and fallback to search or bash commands only when you encounter unexpected information that does not match the info here.
 
@@ -35,9 +35,9 @@ If you need to test compilation of individual files:
 - **Main Library**: `src/Plugin.Maui.DebugOverlay/Plugin.Maui.DebugOverlay.csproj`
 - **Sample Application**: `samples/Plugin.Maui.DebugOverlay.Sample/Plugin.Maui.DebugOverlay.Sample.csproj`
 - **Core Components**:
-  - `DebugOverlay.cs` - Main overlay window management
-  - `DebugRibbonElement.cs` - Corner ribbon UI element  
-  - `DebugOverlayPanel.cs` - Interactive debug panel with tree view
+  - `DeveloperOverlay.cs` - Main overlay window management
+  - `DeveloperRibbonElement.cs` - Corner ribbon UI element  
+  - `DeveloperOverlayPanel.cs` - Interactive developer panel with tree view
   - `VisualTreeDumpService.cs` - Visual tree analysis and dumping
   - `MauiProgramExtensions.cs` - Extension methods for MAUI app setup
 
@@ -45,20 +45,20 @@ If you need to test compilation of individual files:
 When making changes, ALWAYS test these complete scenarios:
 
 #### Basic Integration Test
-1. Add plugin to a MAUI app via `.UseDebugRibbon(Colors.Orange)` in `MauiProgram.cs`
+1. Add plugin to a MAUI app via `.UseDeveloperRibbon(Colors.Orange)` in `MauiProgram.cs`
 2. Run app in DEBUG mode on at least one platform
-3. Verify debug ribbon appears in top-left corner with "DEBUG" text
-4. Tap ribbon to show/hide debug panel - NEVER CANCEL: UI interaction may take 10-30 seconds
+3. Verify developer ribbon appears in top-left corner with "DEBUG" text
+4. Tap ribbon to show/hide developer panel - NEVER CANCEL: UI interaction may take 10-30 seconds
 
 #### Visual Tree Dump Test  
-1. Open debug panel by tapping ribbon
+1. Open developer panel by tapping ribbon
 2. Tap "🔍 Dump Visual Tree" button
 3. Verify output appears in debug console
 4. Check that dump files are created in `{AppDataDirectory}/debug-dumps/`
 5. Validate tree structure shows proper hierarchy with indentation
 
 #### Shell Hierarchy Test
-1. In debug panel, tap "🧭 Dump Shell Hierarchy" button  
+1. In developer panel, tap "🧭 Dump Shell Hierarchy" button  
 2. Verify Shell navigation structure is dumped to console and file
 3. Confirm both latest and timestamped files are created
 

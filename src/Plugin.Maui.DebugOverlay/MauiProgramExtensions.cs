@@ -5,25 +5,25 @@ using System.Diagnostics;
 namespace Plugin.Maui.DebugOverlay;
 public static class MauiProgramExtensions
 {
-        public static MauiAppBuilder UseDebugRibbon(this MauiAppBuilder builder, Color ribbonColor = null, bool showInRelease = false, bool enableDiagnosticsInRelease = false, string releaseLabel = "BETA")
+        public static MauiAppBuilder UseDeveloperRibbon(this MauiAppBuilder builder, Color ribbonColor = null, bool enableInRelease = false, bool enableDiagnostics = false, string releaseRibbonLabel = "BETA")
         {
                 builder.ConfigureMauiHandlers(handlers =>
                 {
 #if DEBUG
-                        WindowHandler.Mapper.AppendToMapping("AddDebugOverlay", (handler, view) =>
+                        WindowHandler.Mapper.AppendToMapping("AddDeveloperOverlay", (handler, view) =>
             {
-                Debug.WriteLine("Adding DebugOverlay");
-                var overlay = new DebugOverlay(handler.VirtualView, ribbonColor);
+                Debug.WriteLine("Adding DeveloperOverlay");
+                var overlay = new DeveloperOverlay(handler.VirtualView, ribbonColor);
                 handler.VirtualView.AddOverlay(overlay);
 
             });
 #else
-                        if (showInRelease)
+                        if (enableInRelease)
                         {
-                                WindowHandler.Mapper.AppendToMapping("AddDebugOverlay", (handler, view) =>
+                                WindowHandler.Mapper.AppendToMapping("AddDeveloperOverlay", (handler, view) =>
                                 {
-                                        Debug.WriteLine("Adding DebugOverlay in release");
-                                        var overlay = new DebugOverlay(handler.VirtualView, ribbonColor, enableDiagnosticsInRelease, releaseLabel);
+                                        Debug.WriteLine("Adding DeveloperOverlay in release");
+                                        var overlay = new DeveloperOverlay(handler.VirtualView, ribbonColor, enableDiagnostics, releaseRibbonLabel);
                                         handler.VirtualView.AddOverlay(overlay);
 
                                 });
