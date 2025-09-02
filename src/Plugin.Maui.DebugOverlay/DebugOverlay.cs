@@ -13,21 +13,21 @@ public class DebugOverlay : WindowOverlay
     private bool _isPanelVisible;
     private DateTime _lastTapTime = DateTime.MinValue;
     private const int TapDebounceMs = 300; // 300ms debounce
-    
-    public DebugOverlay(IWindow window, Color ribbonColor = null) : base(window)
+
+    public DebugOverlay(IWindow window, Color ribbonColor = null, bool diagnosticsEnabled = true, string ribbonLabel = "DEBUG") : base(window)
     {
         _ribbonColor = ribbonColor ?? Colors.MediumPurple;
-        
-        // Create ribbon element (always shows "DEBUG")
-        _debugRibbonElement = new DebugRibbonElement(this, labelText: "DEBUG", ribbonColor: _ribbonColor);
+
+        // Create ribbon element with customizable label
+        _debugRibbonElement = new DebugRibbonElement(this, labelText: ribbonLabel, ribbonColor: _ribbonColor);
         this.AddWindowElement(_debugRibbonElement);
-        
+
         // Create panel element (initially hidden)
-        _debugPanel = new DebugOverlayPanel(this, panelBackgroundColor: Color.FromArgb("#E0000000"));
+        _debugPanel = new DebugOverlayPanel(this, panelBackgroundColor: Color.FromArgb("#E0000000"), diagnosticsEnabled: diagnosticsEnabled);
         this.AddWindowElement(_debugPanel);
-        
+
         _isPanelVisible = false;
-        
+
         Debug.WriteLine("DebugOverlay created with ribbon and panel elements");
         this.Tapped += DebugOverlay_Tapped;
     }

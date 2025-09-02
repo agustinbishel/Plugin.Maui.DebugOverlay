@@ -15,8 +15,8 @@ A powerful debug overlay plugin for .NET MAUI applications that provides visual 
   - MauiReactor component detection
   - Text content identification for easier debugging
   - Hierarchical tree structure with indentation
-- **Cross-Platform Graphics**: Uses MAUI's graphics layer for consistent experience across all platforms
-- **Debug-Only**: Automatically excluded from release builds
+ - **Cross-Platform Graphics**: Uses MAUI's graphics layer for consistent experience across all platforms
+ - **Debug by Default**: Overlay can also be enabled in Release builds with a "BETA" ribbon
 
 ## Installation
 
@@ -31,7 +31,7 @@ A powerful debug overlay plugin for .NET MAUI applications that provides visual 
 
 ## Setup
 
-Add the debug overlay to your MAUI app in `MauiProgram.cs`:
+Add the debug overlay to your MAUI app in `MauiProgram.cs`. It appears only in Debug builds unless `showInRelease` is specified:
 
 ```csharp
 public static class MauiProgram
@@ -46,10 +46,8 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
             });
 
-#if DEBUG
-        // Add debug ribbon overlay (only in debug builds)
+        // Add debug ribbon overlay
         builder.UseDebugRibbon(ribbonColor: Colors.MediumPurple); // Optional color parameter
-#endif
 
         return builder.Build();
     }
@@ -165,12 +163,14 @@ The plugin automatically detects different MAUI navigation patterns:
 
 ## Configuration
 
-### Ribbon Color Customization
+### Ribbon Color Customization & Release Usage
 
 ```csharp
 builder.UseDebugRibbon(ribbonColor: Colors.Red);           // Red ribbon
 builder.UseDebugRibbon(ribbonColor: Colors.DeepSkyBlue);   // Blue ribbon
 builder.UseDebugRibbon(ribbonColor: Color.FromArgb("#FF6B35")); // Custom color
+builder.UseDebugRibbon(showInRelease: true);                // Show ribbon in Release with "BETA" label
+builder.UseDebugRibbon(showInRelease: true, enableDiagnosticsInRelease: true); // Release with diagnostics enabled
 ```
 
 ### Dump Options (Programmatic Access)

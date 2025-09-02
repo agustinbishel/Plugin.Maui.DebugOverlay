@@ -51,5 +51,10 @@ public static MauiApp CreateMauiApp()
 	}
 ``` 
 
-It will only display in Debug. 
+By default the overlay only displays in Debug builds. To show it in Release with a small "BETA" label use:
+
+```csharp
+.UseDebugRibbon(Colors.Orange, showInRelease: true)
+```
+Diagnostics are disabled in Release builds by default; set `enableDiagnosticsInRelease: true` to enable them.
 

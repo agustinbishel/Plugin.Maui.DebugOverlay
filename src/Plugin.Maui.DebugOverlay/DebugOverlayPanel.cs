@@ -25,6 +25,7 @@ public class DebugOverlayPanel : IWindowOverlayElement
     private readonly Color _panelBackgroundColor;
     private readonly Color _buttonBackgroundColor;
     private readonly Color _textColor;
+    private readonly bool _diagnosticsEnabled;
 
     // Panel state management
     private enum PanelState { MainMenu, TreeView }
@@ -70,7 +71,7 @@ public class DebugOverlayPanel : IWindowOverlayElement
         set => _isVisible = value;
     }
 
-    public DebugOverlayPanel(DebugOverlay overlay, Color panelBackgroundColor = null)
+    public DebugOverlayPanel(DebugOverlay overlay, Color panelBackgroundColor = null, bool diagnosticsEnabled = true)
     {
 
         _overlay = overlay;
@@ -79,6 +80,7 @@ public class DebugOverlayPanel : IWindowOverlayElement
         _panelBackgroundColor = panelBackgroundColor ?? Color.FromArgb("#E0000000"); // Semi-transparent black
         _buttonBackgroundColor = Color.FromArgb("#FF4A4A4A"); // Dark gray buttons
         _textColor = Colors.White;
+        _diagnosticsEnabled = diagnosticsEnabled;
         _isVisible = false;
 
         // Get MAUI version
@@ -228,14 +230,31 @@ public class DebugOverlayPanel : IWindowOverlayElement
         var buttonY = _headerRect.Bottom + ButtonSpacing;
         var buttonWidth = contentRect.Width;
 
-        // Visual Tree Dump Button
-        _visualTreeButtonRect = new RectF(contentRect.X, buttonY, buttonWidth, ButtonHeight);
-        DrawButton(canvas, _visualTreeButtonRect, "🔍 View Visual Tree", _buttonBackgroundColor);
+        if (_diagnosticsEnabled)
+        {
+            // Visual Tree Dump Button
+            _visualTreeButtonRect = new RectF(contentRect.X, buttonY, buttonWidth, ButtonHeight);
+            DrawButton(canvas, _visualTreeButtonRect, "🔍 View Visual Tree", _buttonBackgroundColor);
 
-        // Shell Hierarchy Button
-        buttonY += ButtonHeight + ButtonSpacing;
-        _shellHierarchyButtonRect = new RectF(contentRect.X, buttonY, buttonWidth, ButtonHeight);
-        DrawButton(canvas, _shellHierarchyButtonRect, "🐚 View Shell Hierarchy", _buttonBackgroundColor);
+            // Shell Hierarchy Button
+            buttonY += ButtonHeight + ButtonSpacing;
+            _shellHierarchyButtonRect = new RectF(contentRect.X, buttonY, buttonWidth, ButtonHeight);
+            DrawButton(canvas, _shellHierarchyButtonRect, "🐚 View Shell Hierarchy", _buttonBackgroundColor);
+        }
+        else
+        {
+            // Show message when diagnostics are disabled
+            var messageRect = new RectF(contentRect.X, buttonY, buttonWidth, ButtonHeight);
+            canvas.SaveState();
+            canvas.FontColor = _textColor;
+            canvas.FontSize = 12;
+            canvas.Font = new Microsoft.Maui.Graphics.Font("Arial", 400, FontStyleType.Normal);
+            canvas.DrawString("Diagnostics disabled", messageRect, HorizontalAlignment.Center, VerticalAlignment.Center);
+            canvas.RestoreState();
+
+            _visualTreeButtonRect = new RectF();
+            _shellHierarchyButtonRect = new RectF();
+        }
     }
 
     private void DrawButton(ICanvas canvas, RectF rect, string text, Color backgroundColor)
@@ -625,6 +644,12 @@ public class DebugOverlayPanel : IWindowOverlayElement
             Debug.WriteLine("=== CLOSE BUTTON TAPPED: Calling parent overlay HidePanel() ===");
             // Notify parent overlay to hide panel properly
             _overlay.HidePanel();
+            return true;
+        }
+
+        if (!_diagnosticsEnabled)
+        {
+            // Diagnostics disabled: consume tap without further action
             return true;
         }
 
